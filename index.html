@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fares &amp; Lara · 25 July 2027</title>
+<meta name="description" content="You are invited to the wedding of Fares &amp; Lara.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E2422">
+<meta property="og:title" content="Fares &amp; Lara · 25 July 2027">
+<meta property="og:description" content="You are invited. Open your personal invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<!-- ============ GATES (opening screen) ============ -->
+<div id="gates" aria-label="Invitation cover">
+  <div class="gate-wall"></div>
+  <div class="gate left" aria-hidden="true"><svg viewBox="0 0 300 700" preserveAspectRatio="xMaxYMid slice"><use href="#leaf"/></svg></div>
+  <div class="gate right" aria-hidden="true"><svg viewBox="0 0 300 700" preserveAspectRatio="xMaxYMid slice"><use href="#leaf"/></svg></div>
+  <button id="open-gates" class="medallion" aria-label="Open your invitation">
+    <span class="mono">F<span class="amp">&amp;</span>L</span>
+    <span class="tap">Tap to open</span>
+  </button>
+</div>
+
+<!-- shared drawing of one wrought-iron gate leaf -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="iron" x1="0" x2="1">
+      <stop offset="0" stop-color="#2A2F2C"/><stop offset=".5" stop-color="#3B423E"/><stop offset="1" stop-color="#232826"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#E4CE98"/><stop offset=".5" stop-color="#C2A266"/><stop offset="1" stop-color="#9C7C43"/>
+    </linearGradient>
+    <g id="leaf" fill="none" stroke-linecap="round">
+      <!-- frame -->
+      <path d="M8 700 V170 Q8 70 150 40 Q292 70 292 170 V700" stroke="url(#gold)" stroke-width="7"/>
+      <path d="M22 700 V178 Q22 88 150 58 Q278 88 278 178 V700" stroke="url(#gold)" stroke-width="2.2" opacity=".8"/>
+      <line x1="8" y1="420" x2="292" y2="420" stroke="url(#gold)" stroke-width="5"/>
+      <line x1="8" y1="620" x2="292" y2="620" stroke="url(#gold)" stroke-width="5"/>
+      <!-- bars with spear tips -->
+      <g stroke="url(#gold)" stroke-width="3">
+        <path d="M52 700 V150"/><path d="M94 700 V108"/><path d="M136 700 V86"/><path d="M178 700 V86"/><path d="M220 700 V108"/><path d="M262 700 V150"/>
+      </g>
+      <g fill="url(#gold)" stroke="none">
+        <path d="M52 132 l-6 20 h12z"/><path d="M94 90 l-6 20 h12z"/><path d="M136 68 l-6 20 h12z"/><path d="M178 68 l-6 20 h12z"/><path d="M220 90 l-6 20 h12z"/><path d="M262 132 l-6 20 h12z"/>
+      </g>
+      <!-- scrolls -->
+      <g stroke="url(#gold)" stroke-width="2.4">
+        <path d="M30 470 c30 -40 90 -40 120 0 c30 40 90 40 120 0"/>
+        <path d="M30 570 c30 40 90 40 120 0 c30 -40 90 -40 120 0"/>
+        <circle cx="150" cy="520" r="34"/><circle cx="150" cy="520" r="18"/>
+        <path d="M150 486 v-40 M150 554 v40"/>
+        <path d="M60 240 q90 -90 180 0 q-90 90 -180 0z"/>
+        <circle cx="150" cy="240" r="16"/>
+        <path d="M40 330 q55 -30 110 0 q55 30 110 0" opacity=".85"/>
+        <path d="M40 360 q55 30 110 0 q55 -30 110 0" opacity=".85"/>
+      </g>
+      <g fill="url(#gold)" stroke="none">
+        <circle cx="150" cy="520" r="5"/><circle cx="150" cy="240" r="5"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<!-- ============ INVITATION ============ -->
+<main id="site" aria-hidden="true">
+
+  <section class="hero">
+    <p class="kicker">Together with their families</p>
+    <div class="families">
+      <p>Mr. &amp; Mrs. Mikhael &amp; Dina Bechara</p>
+      <span class="dot">·</span>
+      <p>Mr. &amp; Mrs. Joud &amp; Diana Sassine</p>
+    </div>
+    <p class="invite">request the pleasure of your company<br>at the wedding of</p>
+    <h1 class="names">Fares <span>&amp;</span> Lara</h1>
+    <p class="date">Sunday · 25 July 2027</p>
+    <div class="photo" id="photo"><img src="assets/couple.png" alt="Fares and Lara" onerror="this.parentNode.remove()"></div>
+    <div class="for" id="for-block" hidden>
+      <p class="for-label">This invitation is for</p>
+      <p class="for-names" id="for-names"></p>
+      <p class="for-count" id="for-count"></p>
+    </div>
+  </section>
+
+  <section class="verse reveal">
+    <p>“Love bears all things, believes all things,<br>hopes all things, endures all things.<br>Love never fails.”</p>
+    <span>1 Corinthians 13:7–8</span>
+  </section>
+
+  <section class="countdown reveal" aria-label="Countdown to the wedding">
+    <h2>Counting down</h2>
+    <div class="cd">
+      <div><b id="cd-d">0</b><span>Days</span></div>
+      <div><b id="cd-h">0</b><span>Hours</span></div>
+      <div><b id="cd-m">0</b><span>Minutes</span></div>
+      <div><b id="cd-s">0</b><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <section class="where reveal">
+    <h2>The day</h2>
+    <div class="cards">
+      <article class="card">
+        <p class="time">6:00 PM</p>
+        <h3>Holy Matrimony</h3>
+        <p>Saint Georges Orthodox Church</p>
+        <a class="btn" href="https://maps.app.goo.gl/ehtisue4f6Mpe7y16" target="_blank" rel="noopener">Open in Maps</a>
+      </article>
+      <article class="card">
+        <p class="time">7:00 PM</p>
+        <h3>Reception</h3>
+        <p>Al Bustan Hotel</p>
+        <a class="btn" href="https://maps.app.goo.gl/mmHe98qAGAcwdmR8A" target="_blank" rel="noopener">Open in Maps</a>
+      </article>
+    </div>
+    <ol class="timeline">
+      <li><b>6:00 PM</b><span>Ceremony · Saint Georges Orthodox Church</span></li>
+      <li><b>7:00 PM</b><span>Welcome drink · Al Bustan Hotel</span></li>
+      <li><b>7:30 PM</b><span>Dinner · Al Bustan Hotel</span></li>
+    </ol>
+  </section>
+
+  <section class="stay reveal">
+    <h2>Stay with us</h2>
+    <p>Rooms are held at Al Bustan Hotel for our guests.<br>Call the hotel and mention the reservation code:</p>
+    <button class="code" id="room-code" type="button" aria-label="Copy reservation code">2706WEDDIN-015 <small>Tap to copy</small></button>
+    <!-- TODO: put the hotel's phone number in config.js (HOTEL_PHONE) -->
+    <a class="btn" id="call-hotel" href="#" hidden>Call Al Bustan Hotel</a>
+  </section>
+
+  <section class="gift reveal">
+    <h2>Gift</h2>
+    <p>Your presence on our day is the greatest gift of all.<br>For those who wish to honour us with a gift,<br>details will be shared here soon.</p>
+  </section>
+
+  <section class="rsvp reveal" id="rsvp">
+    <h2>Kindly reply</h2>
+    <p class="by">by 10 May 2027</p>
+    <form id="rsvp-form" novalidate>
+      <fieldset id="rsvp-people">
+        <legend>Who will be attending?</legend>
+        <!-- one row per guest, filled from the invitation -->
+      </fieldset>
+      <label class="wish">Share your love and wishes <small id="wish-count">0/200</small>
+        <textarea id="wish" maxlength="200" rows="3" placeholder="Optional"></textarea>
+      </label>
+      <button class="btn solid" id="rsvp-send" type="submit">Send reply</button>
+      <p class="note">Replies can be sent once. To change it later, please contact Fares or Lara.</p>
+      <p class="status" id="rsvp-status" role="status"></p>
+    </form>
+    <div class="done" id="rsvp-done" hidden></div>
+  </section>
+
+  <footer class="end">
+    <p class="mono small">F<span class="amp">&amp;</span>L</p>
+    <p>With love, Fares &amp; Lara</p>
+  </footer>
+</main>
+
+<button id="music" class="music" aria-label="Pause music" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+</button>
+<audio id="song" src="assets/music.mp3" loop preload="auto"></audio>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
