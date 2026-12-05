@@ -99,7 +99,7 @@ h2{font-family:var(--caps);font-size:22px;letter-spacing:.2em;text-transform:upp
 .card .btn{margin-top:10px}
 .card .icon{width:40px;height:40px;color:var(--gold);margin-bottom:4px}
 .time{color:var(--gold)!important}
-.timeline{list-style:none;padding:0;margin:30px auto 0;max-width:380px;text-align:left}
+.timeline{list-style:none;padding:0;margin:30px auto 0;max-width:380px;text-align:start}
 .timeline li{display:flex;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .timeline b{font-family:var(--caps);font-weight:400;font-size:12.5px;letter-spacing:.12em;min-width:74px;color:var(--gold);padding-top:3px}
 
@@ -111,7 +111,7 @@ h2{font-family:var(--caps);font-size:22px;letter-spacing:.2em;text-transform:upp
 .code small{display:block;font-size:10px;letter-spacing:.24em;color:var(--soft);text-transform:uppercase;margin-top:4px}
 
 /* RSVP */
-form{max-width:440px;margin:24px auto 0;text-align:left}
+form{max-width:440px;margin:24px auto 0;text-align:start}
 fieldset{border:0;padding:0;margin:0 0 22px}
 legend{margin-bottom:12px}
 .person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -122,7 +122,7 @@ legend{margin-bottom:12px}
 .yn input:checked+label{background:var(--sepia);color:var(--parch-2)}
 .yn input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
 .wish{display:block;margin-bottom:22px}
-.wish small{float:right;letter-spacing:.05em}
+.wish small{float:inline-end;letter-spacing:.05em}
 textarea{display:block;width:100%;margin-top:8px;font:18px/1.5 var(--serif);padding:12px;border:1px solid var(--line);background:var(--card);resize:vertical;color:var(--ink)}
 textarea:focus{outline:1px solid var(--gold)}
 .note{font-size:15px;font-style:italic;color:var(--soft);margin:12px 0 0;text-align:center}
@@ -136,6 +136,35 @@ textarea:focus{outline:1px solid var(--gold)}
 .venue::before{content:"";position:absolute;inset:3px;border:1px dashed rgba(255,240,200,.65);pointer-events:none}
 .venue img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:inset 0 0 0 1px #7D5E2C;filter:sepia(.18) saturate(.9)}
 .venue figcaption{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);padding:4px 14px;font-family:var(--caps);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sepia);white-space:nowrap}
+
+/* thank-you mirrors */
+.thanks-line{font-style:italic;color:var(--soft);margin:-8px 0 26px!important;font-size:20px}
+.mirrors{display:flex;justify-content:center;gap:clamp(14px,5vw,34px);margin:0 auto 34px}
+.mirrors .cameo{margin:0;width:min(40vw,200px)}
+.mirrors .cameo-in img{object-position:50% 35%}
+
+/* language switch */
+.lang{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:45;display:flex;border:1px solid var(--gold);background:rgba(246,238,223,.94);box-shadow:0 4px 12px rgba(70,52,42,.15)}
+.lang button{border:0;background:none;font:500 12px/1 var(--caps);letter-spacing:.16em;color:var(--sepia);padding:9px 12px;cursor:pointer;min-width:44px}
+.lang button[aria-pressed=true]{background:var(--sepia);color:var(--parch-2)}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+
+/* Arabic */
+body.ar{font-family:'Amiri',var(--serif);font-size:19px}
+body.ar :is(.kicker,.for-label,.by,.time,.cd span,.btn,legend,.wish,h2,h3,.date,.timeline b,.yn label,.code small,.venue figcaption,.verse span){font-family:'Amiri',serif;letter-spacing:0;text-transform:none}
+body.ar .kicker,body.ar .for-label,body.ar .by,body.ar legend,body.ar .wish{font-size:16px}
+body.ar h2{font-size:28px;font-weight:700}
+body.ar h3{font-size:22px;font-weight:700}
+body.ar .date{font-size:18px}
+body.ar .btn,body.ar .yn label,body.ar .cd span,body.ar .time,body.ar .code small,body.ar .venue figcaption{font-size:15px}
+body.ar .names,body.ar .for-names,body.ar .done .big,body.ar .end p{font-family:'Aref Ruqaa','Amiri',serif}
+body.ar .names{font-size:clamp(56px,15vw,92px);line-height:1.5}
+body.ar .names span{font-family:'Aref Ruqaa','Amiri',serif;font-style:normal;font-size:.5em;vertical-align:.25em}
+body.ar .verse p,body.ar .invite,body.ar .thanks-line,body.ar .for-count,body.ar .note{font-style:normal}
+body.ar .verse p{font-size:26px}
+body.ar .timeline b{min-width:96px;font-size:15px}
+body.ar .lang{right:12px;left:auto}
+body.ar textarea{font-family:'Amiri',serif}
 
 /* wax-seal monogram */
 .end{padding:40px 0 100px}
