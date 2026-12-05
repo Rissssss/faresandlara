@@ -86,11 +86,18 @@
   btn.addEventListener("click", function () { setMusic(!playing); });
   $("open-gates").addEventListener("click", function () {
     var g = $("gates");
-    g.classList.add("open");
+    if (g.classList.contains("unlock")) return;
+    var quick = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var t = quick ? [0, 0, 0, 300, 900] : [0, 550, 1150, 3700, 4800];
     if (!song.error) { btn.hidden = false; setMusic(true); }
-    $("site").setAttribute("aria-hidden", "false");
-    setTimeout(function () { document.body.classList.remove("locked"); g.classList.add("gone"); }, 2300);
-    setTimeout(function () { g.remove(); }, 3300);
+    setTimeout(function () { g.classList.add("unlock"); }, t[0]);   // shackle lifts
+    setTimeout(function () { g.classList.add("drop"); }, t[1]);     // lock falls away
+    setTimeout(function () { g.classList.add("open"); }, t[2]);     // gates swing, walk into Al Bustan
+    setTimeout(function () {
+      $("site").setAttribute("aria-hidden", "false");
+      document.body.classList.remove("locked"); g.classList.add("gone");
+    }, t[3]);
+    setTimeout(function () { g.remove(); }, t[4]);
   });
 
   /* ---------- countdown ---------- */
