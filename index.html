@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body class="locked">
 
@@ -212,9 +212,12 @@
   <footer class="end reveal">
     <h2 data-i18n="thanks">Thank you</h2>
     <p class="thanks-line" data-i18n="thanksText">for being part of our story</p>
-    <div class="mirrors" dir="ltr">
-      <figure class="cameo"><div class="cameo-in"><img src="little-fares.jpg" alt="Fares as a little boy" loading="lazy"></div></figure>
-      <figure class="cameo"><div class="cameo-in"><img src="little-lara.jpg" alt="Lara as a little girl" loading="lazy"></div></figure>
+    <div class="together" id="together" aria-label="Fares and Lara as children" role="img">
+      <div class="frame" aria-hidden="true"></div>
+      <div class="pop" aria-hidden="true">
+        <img class="kid boy" src="little-fares.webp" alt="" loading="lazy">
+        <img class="kid girl" src="little-lara.webp" alt="" loading="lazy">
+      </div>
     </div>
     <div class="seal"><span>F<i>&amp;</i>L</span></div>
     <p data-i18n="love">With love, Fares &amp; Lara</p>
@@ -226,7 +229,7 @@
 </button>
 <audio id="song" src="assets/music.mp3" loop preload="auto"></audio>
 
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

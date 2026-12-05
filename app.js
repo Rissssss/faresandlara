@@ -198,6 +198,15 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: .15 }) : null;
   Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { io ? io.observe(el) : el.classList.add("in"); });
+  var tg = $("together");
+  if (tg) {
+    if ("IntersectionObserver" in window) {
+      var io2 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { tg.classList.add("in"); io2.disconnect(); } });
+      }, { threshold: .55 });
+      io2.observe(tg);
+    } else tg.classList.add("in");
+  }
 
   loadInvite().then(function (d) {
     showInvite(d);
