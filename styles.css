@@ -23,8 +23,9 @@ a{color:inherit}
   transition:opacity 1.6s ease,transform 3.6s cubic-bezier(.3,.1,.2,1)}
 .gate{position:absolute;top:0;bottom:0;width:50%;z-index:2;transition:transform 2.6s cubic-bezier(.6,.02,.25,1);will-change:transform}
 .gate svg{width:100%;height:100%;display:block;filter:drop-shadow(1px 2px 1.5px rgba(70,52,42,.35))}
-.gate.left{left:0;transform-origin:left center}
-.gate.right{right:0;transform-origin:right center}
+.gate{width:min(50%,37.5vh)}
+.gate.left{right:50%;transform-origin:left center}
+.gate.right{left:50%;transform-origin:right center}
 .gate.right svg{transform:scaleX(-1)}
 .crown{position:absolute;left:50%;top:max(4vh,22px);width:92px;transform:translateX(-50%);z-index:3;transition:opacity .6s,transform .8s}
 .lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);z-index:4;border:0;background:none;padding:0;cursor:pointer;color:var(--sepia);
@@ -151,6 +152,11 @@ textarea:focus{outline:1px solid var(--gold)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
 
+@media (min-aspect-ratio:3/4){
+  .entrance{background-size:auto 115vh;background-position:50% 70%}
+  .crown{top:max(3vh,14px);width:min(92px,11vh)}
+  .lock svg{width:min(62vw,250px,32vh)}
+}
 @media (max-width:420px){
   body{font-size:18px}
   .cards{grid-template-columns:1fr}
